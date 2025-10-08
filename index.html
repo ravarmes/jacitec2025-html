@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JACITEC 2025 – Planeta Água: Cultura Oceânica</title>
+    <meta name="description" content="Apresentação dos 21 jogos desenvolvidos pela disciplina Programação 1 para a JACITEC 2025." />
+    <style>
+      :root {
+        --bg: #0f172a; /* slate-900 */
+        --card: #111827; /* gray-900 */
+        --text: #e5e7eb; /* gray-200 */
+        --muted: #9ca3af; /* gray-400 */
+        --accent: #22d3ee; /* cyan-400 */
+        --accent-2: #60a5fa; /* blue-400 */
+        --border: #1f2937; /* gray-800 */
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 600px at 10% 0%, #0b1222 0%, var(--bg) 50%, #0b1222 100%);
+        color: var(--text);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(8px);
+        background: rgba(15, 23, 42, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .logo-badge {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #082f49;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: 0.2px;
+      }
+      .hero p { margin: 0; color: var(--muted); }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 18px;
+      }
+      @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.85), rgba(11, 18, 34, 0.85));
+      }
+      .card-media { width: 100%; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border); background: #0b1222; }
+      .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .card-body { padding: 14px; display: grid; gap: 10px; }
+      .card-title { font-size: 18px; margin: 0; }
+      .card-meta { display: flex; align-items: center; gap: 10px; }
+      .team-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border); background: #0b1222; }
+      .team-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .muted { color: var(--muted); font-size: 14px; }
+      .pill {
+        display: inline-block;
+        padding: 4px 8px;
+        font-size: 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+      }
+      footer { max-width: 1100px; margin: 36px auto; padding: 0 20px 40px; color: var(--muted); font-size: 14px; }
+      .event-link { color: var(--accent); text-decoration: none; }
+      .event-link:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="logo" href="#" aria-label="Página inicial JACITEC 2025">
+          <span class="logo-badge" aria-hidden="true">JA</span>
+          <div>
+            <strong>JACITEC 2025</strong><br />
+            <span class="subtitle">Programação 1 — Jogos em HTML</span>
+          </div>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="titulo">
+        <h1 id="titulo">Planeta Água: Cultura Oceânica para Enfrentar as Mudanças Climáticas no meu território</h1>
+        <p>
+          Esta página apresenta 21 jogos desenvolvidos pelos alunos da disciplina de Programação 1, com temáticas relacionadas ao tema central da JACITEC 2025.
+          Abaixo você encontrará, para cada trabalho: imagem do jogo, imagem dos integrantes (mangá), temática central, nome do jogo e nomes dos integrantes.
+        </p>
+      </section>
+
+      <section>
+        <div class="grid" id="projects-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Site oficial do evento: <a class="event-link" href="https://jacitec.cachoeiro.ifes.edu.br/" target="_blank" rel="noopener noreferrer">jacitec.cachoeiro.ifes.edu.br</a>
+      </p>
+      <p>
+        Observação: as imagens são fictícias e servirão de espaço reservado até os alunos enviarem as versões finais.
+      </p>
+    </footer>
+
+    <script>
+      // Placeholders em SVG (mantém leve e nítido)
+      const GAME_PLACEHOLDER = (
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(`
+          <svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'>
+            <defs>
+              <linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'>
+                <stop offset='0%' stop-color='#0ea5e9'/>
+                <stop offset='100%' stop-color='#22d3ee'/>
+              </linearGradient>
+            </defs>
+            <rect width='800' height='450' fill='url(#g1)'/>
+            <g fill='rgba(255,255,255,0.85)'>
+              <circle cx='110' cy='120' r='34'/>
+              <circle cx='170' cy='160' r='22'/>
+              <circle cx='710' cy='130' r='28'/>
+              <circle cx='650' cy='170' r='20'/>
+            </g>
+            <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='Segoe UI, Arial' fill='#072e3b' font-weight='700'>Imagem do Jogo</text>
+          </svg>
+        `)
+      );
+
+      const TEAM_PLACEHOLDER = (
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(`
+          <svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>
+            <defs>
+              <linearGradient id='g2' x1='0' y1='0' x2='1' y2='1'>
+                <stop offset='0%' stop-color='#60a5fa'/>
+                <stop offset='100%' stop-color='#6366f1'/>
+              </linearGradient>
+            </defs>
+            <rect width='160' height='160' rx='24' fill='url(#g2)'/>
+            <circle cx='80' cy='64' r='28' fill='rgba(255,255,255,0.85)'/>
+            <rect x='34' y='98' width='92' height='40' rx='20' fill='rgba(255,255,255,0.85)'/>
+            <text x='50%' y='150' text-anchor='middle' font-size='12' font-family='Segoe UI, Arial' fill='#0b1222'>Integrantes (mangá)</text>
+          </svg>
+        `)
+      );
+
+      // Lista de subtemas dos 21 jogos
+      const subThemes = [
+        "Poluição Marinha e Lixo nas Praias Capixabas",
+        "Preservação dos Manguezais da Baía de Vitória",
+        "Recuperação dos Corais de Guarapari",
+        "Pesca Sustentável no Litoral de Piúma",
+        "Conservação das Nascentes da Serra do Caparaó",
+        "Desmatamento e Assoreamento do Rio Doce",
+        "Impactos da Lama de Mariana no Litoral do ES",
+        "Cultura e Saberes Tradicionais das Comunidades Ribeirinhas e Caiçaras",
+        "A Importância da Restinga e da Vegetação de Praia",
+        "Energia Eólica e Sustentabilidade no Litoral Capixaba",
+        "Educação Ambiental nas Escolas Capixabas",
+        "Rios e Bacias Hidrográficas do Espírito Santo",
+        "Falésias em Marataízes: Desgaste e Avanço do Mar",
+        "Avanço do Mar e Inundação das Praias do Sul do Estado",
+        "Áreas de Proteção Ambiental (APAs) do ES e sua Importância",
+        "Reflorestamento e Recuperação de Matas Ciliares",
+        "Preservação do Rio Itapemirim",
+        "Queimadas Urbanas e Rurais",
+        "Tratamento de Água e Esgoto nos Municípios Capixabas",
+        "Descarte Correto de Resíduos e Reciclagem em Cachoeiro de Itapemirim",
+        "Mudanças Climáticas e Segurança Alimentar nas Comunidades Costeiras",
+      ];
+
+      // Gera 21 projetos com placeholders e subtemas
+      const projects = Array.from({ length: 21 }, (_, i) => {
+        const numero = i + 1;
+        return {
+          id: numero,
+          title: `Jogo ${String(numero).padStart(2, '0')} — Título a definir`,
+          theme: subThemes[i],
+          team: `Integrantes: Nome a definir (Dupla)`,
+          gameImg: GAME_PLACEHOLDER,
+          teamImg: TEAM_PLACEHOLDER,
+        };
+      });
+
+      const grid = document.getElementById('projects-grid');
+
+      projects.forEach((p) => {
+        const article = document.createElement('article');
+        article.className = 'card';
+        article.innerHTML = `
+          <figure class='card-media'>
+            <img src='${p.gameImg}' alt='Imagem do jogo do projeto ${p.id}' />
+          </figure>
+          <div class='card-body'>
+            <h3 class='card-title'>${p.title}</h3>
+            <div class='card-meta'>
+              <span class='team-avatar'><img src='${p.teamImg}' alt='Imagem dos integrantes (mangá) do projeto ${p.id}' /></span>
+              <span class='pill'>Projeto ${String(p.id).padStart(2, '0')}</span>
+            </div>
+            <p class='muted'>${p.theme}</p>
+            <p>${p.team}</p>
+          </div>
+        `;
+        grid.appendChild(article);
+      });
+    </script>
+  </body>
+</html>
